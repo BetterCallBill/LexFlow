@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LexFlow.Api/LexFlow.Api.csproj" />
+  <Project Path="LexFlow.Application/LexFlow.Application.csproj" />
+  <Project Path="LexFlow.Domain/LexFlow.Domain.csproj" />
+  <Project Path="LexFlow.Infrastructure/LexFlow.Infrastructure.csproj" />
+  <Project Path="LexFlow.Tests/LexFlow.Tests.csproj" />
+</Solution>

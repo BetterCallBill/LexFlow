@@ -1,0 +1,22 @@
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# Node / frontend
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# Secrets and local environment overrides — never commit
+.env
+.env.*
+!.env.example
+appsettings.*.local.json

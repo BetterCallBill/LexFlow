@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\LexFlow.Application\LexFlow.Application.csproj" />
+    <ProjectReference Include="..\LexFlow.Domain\LexFlow.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
