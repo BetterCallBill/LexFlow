@@ -6,12 +6,11 @@ namespace LexFlow.Tests.Api;
 
 /// <summary>
 /// Acceptance test for Exercises 2 + 3 (DI registration + AppInfoController).
-/// PENDING until the developer implements the exercises — remove Skip to activate.
 /// </summary>
 public sealed class AppInfoEndpointTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
-    [Fact(Skip = "Pending: TODO(DEVELOPER) Exercises 1-3")]
+    [Fact]
     public async Task GetAppInfo_ReturnsOkWithCamelCaseJsonContract()
     {
         var client = factory.CreateClient();

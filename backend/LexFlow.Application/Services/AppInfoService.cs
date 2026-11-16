@@ -11,13 +11,16 @@ public sealed class AppInfoService(
 {
     public AppInfoDto GetAppInfo()
     {
-        // TODO(DEVELOPER): Exercise 1
-        // 1. Read the configured values from `options`.
-        // 2. Get the current UTC time from `timeProvider` (not DateTime.UtcNow — why?).
-        // 3. Return a new AppInfoDto built from those values.
-        //
-        // Verify: remove the Skip from AppInfoServiceTests and run `dotnet test`.
+        var appInfoOptions = options.Value;
+        var utcTime = timeProvider.GetUtcNow();
 
-        throw new NotImplementedException();
+        var result = new AppInfoDto(
+            appInfoOptions.ApplicationName,
+            appInfoOptions.Version,
+            appInfoOptions.EnvironmentLabel,
+            utcTime
+        );
+
+        return result;
     }
 }

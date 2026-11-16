@@ -1,4 +1,6 @@
+using LexFlow.Application.Interfaces;
 using LexFlow.Application.Options;
+using LexFlow.Application.Services;
 using Scalar.AspNetCore;
 
 // =============================================================================
@@ -36,9 +38,7 @@ builder.Services
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
-// TODO(DEVELOPER): Exercise 2 — register IAppInfoService -> AppInfoService.
-// Choose a lifetime (AddSingleton / AddScoped / AddTransient) and be ready
-// to explain why you chose it.
+builder.Services.AddSingleton<IAppInfoService, AppInfoService>();
 
 var app = builder.Build();
 

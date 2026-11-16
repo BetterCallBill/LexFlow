@@ -5,11 +5,10 @@ namespace LexFlow.Tests.Application;
 
 /// <summary>
 /// Unit test for Exercise 1 (AppInfoService.GetAppInfo).
-/// PENDING until the developer implements the exercise — remove Skip to activate.
 /// </summary>
 public sealed class AppInfoServiceTests
 {
-    [Fact(Skip = "Pending: TODO(DEVELOPER) Exercise 1")]
+    [Fact]
     public void GetAppInfo_ReturnsConfiguredValuesAndCurrentUtcTime()
     {
         // Arrange — no web server, no DI container: plain objects only.
