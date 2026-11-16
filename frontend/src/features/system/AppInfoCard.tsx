@@ -27,12 +27,23 @@ export function AppInfoCard() {
   return (
     <Card title="Application Info" subtitle="GET /api/app-info">
       {state.kind === 'loading' && <p className="text-slate-500">Loading…</p>}
+
       {state.kind === 'error' && <p className="text-amber-700">{state.message}</p>}
+
       {state.kind === 'success' && (
-        // TODO(DEVELOPER): Exercise 4b
-        // Render applicationName, version, environmentLabel and serverTimeUtc
-        // (show the time in the user's local time zone). A <dl> works well here.
-        <pre className="text-xs">{JSON.stringify(state.data, null, 2)}</pre>
+        <dl className="text-xs grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <dt className="text-slate-500">Name</dt>
+          <dd>{state.data.applicationName}</dd>
+
+          <dt className="text-slate-500">Version</dt>
+          <dd>{state.data.version}</dd>
+
+          <dt className="text-slate-500">Environment</dt>
+          <dd>{state.data.environmentLabel}</dd>
+
+          <dt className="text-slate-500">Server Time</dt>
+          <dd>{new Date(state.data.serverTimeUtc).toLocaleString()}</dd>
+        </dl>
       )}
     </Card>
   )
