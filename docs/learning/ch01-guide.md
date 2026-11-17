@@ -477,7 +477,7 @@ JS 中你可能用 `vi.useFakeTimers()` / `jest.setSystemTime()` 全局"篡改"�
 - **验收标准**：http://localhost:5173 的 "Application Info" 卡片显示后端返回的数据；`npm run typecheck && npm run lint && npm run format:check` 通过。
 - **思考**：浏览器 DevTools Network 面板中，请求 URL 是 `:5173` 还是 `:5080`？为什么？
 
-### Exercise 5 — Configuration experiments / 配置实验（只需观察，不用写代码）
+### Exercise 5 — Configuration experiments / 配置实验（只需观察，不用写代码） ✅ Completed / 已完成
 
 **English**
 
@@ -491,7 +491,7 @@ JS 中你可能用 `vi.useFakeTimers()` / `jest.setSystemTime()` 全局"篡改"�
 2. 临时把 `appsettings.json` 中的 `ApplicationName` 改为 `""`，启动 API，观察发生了什么，然后改回来。
 3. 用一两句话写下：配置优先级是什么？`ValidateOnStart` 的价值是什么？
 
-### Task 6 — Explain the request flow (written) / 书面解释 request flow
+### Task 6 — Explain the request flow (written) / 书面解释 request flow ✅ Completed / 已完成
 
 **English:** In section 5 of [docs/architecture/system-overview.md](../architecture/system-overview.md), describe in your own words the full path of `GET /api/app-info`.
 

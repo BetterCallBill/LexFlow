@@ -2,30 +2,30 @@
 
 | Metric / 指标 | Progress / 进度 | % |
 |---|---|---|
-| Overall / 总体 | `[░░░░░░░░░░]` 0.67 / 11 chapters | **6%** |
-| Chapters completed / 已完成章节 | `[░░░░░░░░░░]` 0 / 11 | **0%** |
-| Chapter 1 exercises / Chapter 1 练习 | `[██████░░░░]` 4 / 6 (Ex1–Ex4 done) | **67%** |
+| Overall / 总体 | `[█░░░░░░░░░]` 1 / 11 chapters | **9%** |
+| Chapters completed / 已完成章节 | `[█░░░░░░░░░]` 1 / 11 (Ch1 ✅) | **9%** |
+| Chapter 2 exercises / Chapter 2 练习 | `[░░░░░░░░░░]` Not started / 未开始 | **0%** |
 
 > **How it is calculated / 计算方式：** Overall = (completed chapters + current chapter's done exercises ÷ its total exercises) ÷ 11. A chapter counts as 1 only when it is **Completed**. (11 chapters since ADR-009.)
 > 总体 = （已完成章节数 + 当前章节已完成练习数 ÷ 练习总数）÷ 11。章节只有在 **Completed** 时才算 1。（ADR-009 之后共 11 章。）
 
 ### Estimated finish / 预计完成日期
 
-_Last updated / 最后更新：2026-11-16_
+_Last updated / 最后更新：2026-11-17_
 
 | Item / 项目 | Value / 值 |
 |---|---|
 | Start date / 开始日期 | 2026-11-16 (commit `18e6aa6`) |
 | Planned finish / 计划完成 | 2026-11-29 for Ch1–10 (14-day plan) + ~1 day for Ch11 (concepts only) → ~2026-11-30 / Ch1–10 为 2026-11-29（14 天计划）+ Ch11 约 1 天（只学概念）→ 约 2026-11-30 |
-| Days elapsed / 已用天数 | 1 |
-| Overall progress / 总体进度 | (4/6) ÷ 11 = 2/33 ≈ 6.1% |
-| **Estimated finish (current pace) / 按当前速度预计完成** | **2026-12-02** (~17 days / 约 17 天) |
+| Days elapsed / 已用天数 | 2 |
+| Overall progress / 总体进度 | 1 completed chapter ÷ 11 = 1/11 ≈ 9.1% |
+| **Estimated finish (current pace) / 按当前速度预计完成** | **2026-12-07** (~22 days / 约 22 天) |
 
-> **How it is calculated / 计算方式：** Total days needed = days elapsed ÷ overall progress = 1 ÷ (2/33) = 16.5 ≈ 17. Estimated finish = start date + 17 − 1 days.
+> **How it is calculated / 计算方式：** Total days needed = days elapsed ÷ overall progress = 2 ÷ (1/11) = 22. Estimated finish = start date + 22 − 1 days.
 > 所需总天数 = 已用天数 ÷ 总体进度；预计完成日期 = 开始日期 + 所需总天数 − 1。
 >
-> ⚠️ **Low confidence / 可信度低：** Only 1 day of data, and Chapter 1 has extra setup and theory. Day 1 is also not over yet. The estimate will get more accurate after 2–3 chapters.
-> 目前只有 1 天的数据，而且 Chapter 1 包含额外的环境搭建和理论内容，今天也还没结束。完成 2–3 章后估算会更准确。
+> ⚠️ **Low confidence / 可信度低：** Only 2 days of data and 1 completed chapter. Chapter 1 had extra setup and theory. The estimate will get more accurate after 3 chapters.
+> 目前只有 2 天的数据和 1 个已完成章节，而且 Chapter 1 包含额外的环境搭建和理论内容。完成 3 章后估算会更准确。
 
 > **English:** Simple English first, then Chinese.
 > **中文：** 先英文，后中文。
@@ -50,7 +50,7 @@ _Last updated / 最后更新：2026-11-16_
 
 | # | Chapter | Status | AI Code | Developer Code | Tests | Understanding | Weak Areas | Commit |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Project Setup & System Architecture | Coding | Solution + 4 layered projects, `Program.cs`, `HealthController`, `AppInfoOptions`/DTO/interface, test project + health integration test, React shell (Vite, Tailwind, oxlint, Prettier), Vite proxy, docs | Done: `AppInfoService.GetAppInfo` (Ex1), `IAppInfoService` Singleton registration (Ex2), `AppInfoController` (Ex3 — fixed a 500 caused by injecting the concrete class), `getAppInfo()` + `AppInfoCard` rendering with `<dl>`/`<dt>`/`<dd>` and local time (Ex4). Pending: config experiments (Ex5), request-flow write-up (Task 6) | Backend: 3 pass, 0 skipped. Frontend: typecheck, lint, format, build pass; `/api/app-info` via Vite proxy verified (HTTP 200). No frontend tests yet (Ch8) | In progress — Q1 (TimeProvider): Developing — explained why the injected clock was ignored; missed that the static clock gives a different value on every run; Q2 (unit vs integration test): Developing; Q3 (depend on interface): Developing — named testability, loose coupling, swappable implementations; Q4 (Singleton + Scoped DbContext): Needs Practice — sensed shared state, but did not name captive dependency, thread safety or the startup scope-validation error; Q5 (why ignore aborted requests in `catch`): Developing — knew the component may unmount, but not that `abort()` rejects the promise with `AbortError` and enters `catch` | Semantic HTML (`<dl>` structure) — fixed after review. Hidden (static) dependencies make tests non-deterministic — recheck with overdue-deadline logic in Ch6. DI lifetimes / captive dependency — recheck when registering `DbContext` in Ch2 | `18e6aa6` (scaffold) |
+| 1 | Project Setup & System Architecture | **Completed** (2026-11-17) | Solution + 4 layered projects, `Program.cs`, `HealthController`, `AppInfoOptions`/DTO/interface, test project + health integration test, React shell (Vite, Tailwind, oxlint, Prettier), Vite proxy, docs, interactive "LexFlow Diner" page | All done: `AppInfoService.GetAppInfo` (Ex1), Singleton DI registration (Ex2), `AppInfoController` (Ex3), `getAppInfo()` + `AppInfoCard` (Ex4), config experiments (Ex5), request-flow write-up (Task 6), own commits (Task 7) | Pass — backend 3/3, 0 skipped; format clean; frontend typecheck/lint/format/build pass; `/api/app-info` via Vite proxy verified (HTTP 200). No frontend tests yet (Ch8) | **Confident:** `Program.cs` phases, Controller vs Service, `TimeProvider`/deterministic tests, DI lifetimes/captive dependency. **Developing:** depending on interfaces, unit vs integration tests, `AbortController`, request flow, configuration priority/environments, production troubleshooting. Details: `ch01-summary.md` §9 | Configuration & environments (`launchSettings.json` is local only; deployed default is `Production`) — recheck Ch2 user secrets + Ch9 AWS. Concrete troubleshooting (causes + how to verify) — Ch9. Weekend/time-zone logic — Ch6 | `18e6aa6` (scaffold), `fc858de`, `31f3a24`, `bb7b7f3` |
 | 2 | Relational Database Design & EF Core | Not Started | — | — | — | — | — | — |
 | 3 | ASP.NET Core REST APIs & CRUD | Not Started | — | — | — | — | — | — |
 | 4 | Async Programming in C# & JavaScript | Not Started | — | — | — | — | — | — |
@@ -66,7 +66,7 @@ _Last updated / 最后更新：2026-11-16_
 
 | # | 章节 | 状态 | AI 代码 | 开发者代码 | 测试 | 理解程度 | 薄弱点 | Commit |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 项目搭建与系统架构 | 编码中 | Solution + 4 个分层项目、`Program.cs`、`HealthController`、`AppInfoOptions`/DTO/interface、测试项目 + health integration test、React 外壳（Vite、Tailwind、oxlint、Prettier）、Vite proxy、文档 | 已完成：`AppInfoService.GetAppInfo`（Ex1）、`IAppInfoService` Singleton 注册（Ex2）、`AppInfoController`（Ex3——修复了因注入具体类导致的 500）、`getAppInfo()` + 用 `<dl>`/`<dt>`/`<dd>` 和本地时间渲染 `AppInfoCard`（Ex4）。待完成：配置实验（Ex5）、request flow 书面说明（Task 6） | 后端：3 通过，0 skipped。前端：typecheck、lint、format、build 通过；经 Vite proxy 调用 `/api/app-info` 已验证（HTTP 200）。暂无前端测试（Ch8） | 进行中——Q1（TimeProvider）：逐步掌握——能解释为什么注入的时钟被忽略；没提到 static 时钟每次运行结果都不同；Q2（unit vs integration test）：逐步掌握；Q3（依赖接口）：逐步掌握——说出了可测试性、松耦合、可替换实现；Q4（Singleton + Scoped DbContext）：需要练习——意识到共享状态，但没说出 captive dependency、线程安全和启动时的 scope 校验错误；Q5（为什么在 `catch` 中忽略已取消的请求）：逐步掌握——知道组件可能卸载，但不知道 `abort()` 会让 Promise 以 `AbortError` reject 并进入 `catch` | 语义化 HTML（`<dl>` 结构）——评审后已修正。隐藏的（static）依赖导致测试结果不确定——Ch6 的 overdue deadline 逻辑中再确认。DI 生命周期 / captive dependency——Ch2 注册 `DbContext` 时再确认 | `18e6aa6`（脚手架） |
+| 1 | 项目搭建与系统架构 | **已完成**（2026-11-17） | Solution + 4 个分层项目、`Program.cs`、`HealthController`、`AppInfoOptions`/DTO/interface、测试项目 + health integration test、React 外壳（Vite、Tailwind、oxlint、Prettier）、Vite proxy、文档、交互页面 "LexFlow Diner" | 全部完成：`AppInfoService.GetAppInfo`（Ex1）、Singleton DI 注册（Ex2）、`AppInfoController`（Ex3）、`getAppInfo()` + `AppInfoCard`（Ex4）、配置实验（Ex5）、request flow 书面说明（Task 6）、自己的 commit（Task 7） | 通过——后端 3/3，0 skipped；format 干净；前端 typecheck/lint/format/build 通过；经 Vite proxy 调用 `/api/app-info` 已验证（HTTP 200）。暂无前端测试（Ch8） | **熟练：** `Program.cs` 的阶段、Controller vs Service、`TimeProvider`/确定性测试、DI 生命周期/captive dependency。**逐步掌握：** 依赖接口、unit vs integration test、`AbortController`、request flow、配置优先级/环境、生产排查。详见 `ch01-summary.md` 第 9 节 | 配置与环境（`launchSettings.json` 只在本地生效；部署后默认是 `Production`）——Ch2 user secrets + Ch9 AWS 再确认。具体排查方法（原因 + 验证）——Ch9。周末/时区逻辑——Ch6 | `18e6aa6`（脚手架）、`fc858de`、`31f3a24`、`bb7b7f3` |
 | 2 | 关系型数据库设计与 EF Core | 未开始 | — | — | — | — | — | — |
 | 3 | ASP.NET Core REST API 与 CRUD | 未开始 | — | — | — | — | — | — |
 | 4 | C# 与 JavaScript 异步编程 | 未开始 | — | — | — | — | — | — |

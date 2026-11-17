@@ -4,7 +4,7 @@
 
 **中文：** 法律案件与期限管理系统——一个以学习为主的全栈项目（React + TypeScript、ASP.NET Core 10、EF Core、SQL Server、AWS）。所有客户和案件数据均为虚构。LexFlow 不会自动计算法定期限。
 
-> **Status / 状态:** Chapter 1 — Project Setup, in progress / 第 1 章——项目搭建，进行中。See / 见 [docs/learning/progress.md](docs/learning/progress.md).
+> **Status / 状态:** Chapter 1 — Project Setup: **Completed** / 第 1 章——项目搭建：**已完成**。Chapter 2 not started / 第 2 章未开始。See / 见 [docs/learning/progress.md](docs/learning/progress.md).
 
 ---
 
