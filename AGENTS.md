@@ -72,10 +72,10 @@ update `docs/learning/progress.md` in the same turn, without being asked:
 2. **Percentage table** — overall, chapters completed, current chapter exercises, and the text
    progress bars. Overall = (completed chapters + current chapter done ÷ total exercises) ÷ 11.
    A chapter counts as 1 only when it is **Completed**.
-3. **Estimated finish** — "Last updated" date, days elapsed (inclusive, from the start date),
-   overall progress, and estimated finish = start date + (days elapsed ÷ overall progress) − 1.
-   Get today's date from the shell (`date`), never guess it. Drop the low-confidence warning once
-   3 or more chapters are Completed.
+3. **Estimated finish** — show only one line, "Estimated finish (current pace)", under the
+   "Estimated finish" heading (no table, no "Last updated", no notes). Compute it as start date
+   (2026-11-16) + (days elapsed ÷ overall progress) − 1, with days elapsed counted inclusively
+   from the start date. Get today's date from the shell (`date`), never guess it.
 
 Tell the developer the new numbers in one or two lines.
 

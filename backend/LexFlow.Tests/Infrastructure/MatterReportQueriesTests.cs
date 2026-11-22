@@ -18,7 +18,7 @@ public sealed class MatterReportQueriesTests(SqlServerTestDatabase database)
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    [Fact(Skip = "Pending: Chapter 2 Exercise 5 (LINQ query)")]
+    [Fact]
     public async Task GetActiveMatters_ExcludesMattersThatAreNotActive()
     {
         await ArrangeAsync(
@@ -32,7 +32,7 @@ public sealed class MatterReportQueriesTests(SqlServerTestDatabase database)
         Assert.Equal("MAT-3001", only.Reference);
     }
 
-    [Fact(Skip = "Pending: Chapter 2 Exercise 5 (LINQ query)")]
+    [Fact]
     public async Task GetActiveMatters_CountsOnlyIncompleteTasks_AndZeroWhenNoTasks()
     {
         var withTasks = NewMatter("MAT-3101", MatterStatus.Active);
@@ -49,7 +49,7 @@ public sealed class MatterReportQueriesTests(SqlServerTestDatabase database)
         Assert.Equal(0, result.Single(m => m.Reference == "MAT-3102").IncompleteTaskCount);
     }
 
-    [Fact(Skip = "Pending: Chapter 2 Exercise 5 (LINQ query)")]
+    [Fact]
     public async Task GetActiveMatters_IsOrderedByReference_AndMapsAllFields()
     {
         await ArrangeAsync(

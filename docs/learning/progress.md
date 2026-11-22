@@ -11,24 +11,7 @@
 
 ### Estimated finish / 预计完成日期
 
-_Last updated / 最后更新：2026-11-17_
-
-| Item / 项目 | Value / 值 |
-|---|---|
-| Start date / 开始日期 | 2026-11-16 (commit `18e6aa6`) |
-| Planned finish / 计划完成 | 2026-11-29 for Ch1–10 (14-day plan) + ~1 day for Ch11 (concepts only) → ~2026-11-30 / Ch1–10 为 2026-11-29（14 天计划）+ Ch11 约 1 天（只学概念）→ 约 2026-11-30 |
-| Days elapsed / 已用天数 | 2 |
-| Overall progress / 总体进度 | 1 completed chapter ÷ 11 = 1/11 ≈ 9.1% |
-| **Estimated finish (current pace) / 按当前速度预计完成** | **2026-12-07** (~22 days / 约 22 天) |
-
-> **How it is calculated / 计算方式：** Total days needed = days elapsed ÷ overall progress = 2 ÷ (1/11) = 22. Estimated finish = start date + 22 − 1 days.
-> 所需总天数 = 已用天数 ÷ 总体进度；预计完成日期 = 开始日期 + 所需总天数 − 1。
->
-> ⚠️ **Low confidence / 可信度低：** Only 2 days of data and 1 completed chapter. Chapter 1 had extra setup and theory. The estimate will get more accurate after 3 chapters.
-> 目前只有 2 天的数据和 1 个已完成章节，而且 Chapter 1 包含额外的环境搭建和理论内容。完成 3 章后估算会更准确。
-
-> **English:** Simple English first, then Chinese.
-> **中文：** 先英文，后中文。
+**Estimated finish (current pace) / 按当前速度预计完成：** **2026-12-07** (~22 days / 约 22 天)
 
 ## Legend / 图例
 
@@ -51,7 +34,7 @@ _Last updated / 最后更新：2026-11-17_
 | # | Chapter | Status | AI Code | Developer Code | Tests | Understanding | Weak Areas | Commit |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Project Setup & System Architecture | **Completed** (2026-11-17) | Solution + 4 layered projects, `Program.cs`, `HealthController`, `AppInfoOptions`/DTO/interface, test project + health integration test, React shell (Vite, Tailwind, oxlint, Prettier), Vite proxy, docs, interactive "LexFlow Diner" page | All done: `AppInfoService.GetAppInfo` (Ex1), Singleton DI registration (Ex2), `AppInfoController` (Ex3), `getAppInfo()` + `AppInfoCard` (Ex4), config experiments (Ex5), request-flow write-up (Task 6), own commits (Task 7) | Pass — backend 3/3, 0 skipped; format clean; frontend typecheck/lint/format/build pass; `/api/app-info` via Vite proxy verified (HTTP 200). No frontend tests yet (Ch8) | **Confident:** `Program.cs` phases, Controller vs Service, `TimeProvider`/deterministic tests, DI lifetimes/captive dependency. **Developing:** depending on interfaces, unit vs integration tests, `AbortController`, request flow, configuration priority/environments, production troubleshooting. Details: `ch01-summary.md` §9 | Configuration & environments (`launchSettings.json` is local only; deployed default is `Production`) — recheck Ch2 user secrets + Ch9 AWS. Concrete troubleshooting (causes + how to verify) — Ch9. Weekend/time-zone logic — Ch6 | `18e6aa6` (scaffold), `fc858de`, `31f3a24`, `bb7b7f3` |
-| 2 | Relational Database Design & EF Core | **Learning** (started 2026-11-18) | SQL Server 2022 in Docker (`compose.yaml`, `.env`), EF Core 10.0.15 packages, `dotnet-ef` tool manifest, `UserSecretsId`, entity + enum skeletons, `LexFlowDbContext`, entity configurations (columns only), `DevelopmentDataSeeder`, `AddInfrastructure` + fail-fast connection string, `IMatterReportQueries` contract, SQL Server test fixture + 5 pending tests, `ch02-guide.md`, `ch02-sql-practice.sql`, `database-schema.md`, ADR-010–012. **Ex2 unique index + Ex3 indexes written by AI at the developer's explicit request (2026-11-20)** — the developer must still explain them | Pending (0 / 7): Setup (user secrets), Ex1 relationships/FKs, Ex2 unique Reference, Ex3 indexes, Ex4 migration, Ex5 LINQ query, Ex6 SQL practice, Task 7 git | Pending — 3 passed, 5 skipped (needs connection string) | — | — | — |
+| 2 | Relational Database Design & EF Core | **Learning** (started 2026-11-18) | SQL Server 2022 in Docker (`compose.yaml`, `.env`), EF Core 10.0.15 packages, `dotnet-ef` tool manifest, `UserSecretsId`, entity + enum skeletons, `LexFlowDbContext`, entity configurations (columns only), `DevelopmentDataSeeder`, `AddInfrastructure` + fail-fast connection string, `IMatterReportQueries` contract, SQL Server test fixture + 5 pending tests, `ch02-guide.md`, `ch02-sql-practice.sql`, `database-schema.md`, ADR-010–012. **Ex2 unique index + Ex3 indexes written by AI at the developer's explicit request (2026-11-20)** — the developer must still explain them. **Ex5 LINQ query: full solution written by AI at the developer's explicit request (2026-11-23)**; the developer still owns Part B of `ch02-sql-practice.sql` and must explain the query | Pending (0 / 7): Setup (user secrets), Ex1 relationships/FKs, Ex2 unique Reference, Ex3 indexes, Ex4 migration, Ex5 LINQ query, Ex6 SQL practice, Task 7 git | Pending — 6 passed, 2 skipped (`SchemaConstraintTests`, Ex1/Ex2); verified 2026-11-23 against SQL Server | — | — | — |
 | 3 | ASP.NET Core REST APIs & CRUD | Not Started | — | — | — | — | — | — |
 | 4 | Async Programming in C# & JavaScript | Not Started | — | — | — | — | — | — |
 | 5 | React, TypeScript & API Integration | Not Started | — | — | — | — | — | — |
@@ -67,7 +50,7 @@ _Last updated / 最后更新：2026-11-17_
 | # | 章节 | 状态 | AI 代码 | 开发者代码 | 测试 | 理解程度 | 薄弱点 | Commit |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 项目搭建与系统架构 | **已完成**（2026-11-17） | Solution + 4 个分层项目、`Program.cs`、`HealthController`、`AppInfoOptions`/DTO/interface、测试项目 + health integration test、React 外壳（Vite、Tailwind、oxlint、Prettier）、Vite proxy、文档、交互页面 "LexFlow Diner" | 全部完成：`AppInfoService.GetAppInfo`（Ex1）、Singleton DI 注册（Ex2）、`AppInfoController`（Ex3）、`getAppInfo()` + `AppInfoCard`（Ex4）、配置实验（Ex5）、request flow 书面说明（Task 6）、自己的 commit（Task 7） | 通过——后端 3/3，0 skipped；format 干净；前端 typecheck/lint/format/build 通过；经 Vite proxy 调用 `/api/app-info` 已验证（HTTP 200）。暂无前端测试（Ch8） | **熟练：** `Program.cs` 的阶段、Controller vs Service、`TimeProvider`/确定性测试、DI 生命周期/captive dependency。**逐步掌握：** 依赖接口、unit vs integration test、`AbortController`、request flow、配置优先级/环境、生产排查。详见 `ch01-summary.md` 第 9 节 | 配置与环境（`launchSettings.json` 只在本地生效；部署后默认是 `Production`）——Ch2 user secrets + Ch9 AWS 再确认。具体排查方法（原因 + 验证）——Ch9。周末/时区逻辑——Ch6 | `18e6aa6`（脚手架）、`fc858de`、`31f3a24`、`bb7b7f3` |
-| 2 | 关系型数据库设计与 EF Core | **学习中**（2026-11-18 开始） | Docker 中的 SQL Server 2022（`compose.yaml`、`.env`）、EF Core 10.0.15 包、`dotnet-ef` 工具清单、`UserSecretsId`、实体和 enum 骨架、`LexFlowDbContext`、实体配置（只有列定义）、`DevelopmentDataSeeder`、`AddInfrastructure` + 连接字符串 fail-fast、`IMatterReportQueries` 契约、SQL Server 测试 fixture + 5 个待完成测试、`ch02-guide.md`、`ch02-sql-practice.sql`、`database-schema.md`、ADR-010–012。**Ex2 唯一索引 + Ex3 索引应开发者明确要求由 AI 编写（2026-11-20）**——开发者仍需能讲解 | 待完成（0 / 7）：Setup（user secrets）、Ex1 关系/外键、Ex2 唯一 Reference、Ex3 索引、Ex4 migration、Ex5 LINQ 查询、Ex6 SQL 练习、Task 7 git | 待完成——3 passed、5 skipped（需要连接字符串） | — | — | — |
+| 2 | 关系型数据库设计与 EF Core | **学习中**（2026-11-18 开始） | Docker 中的 SQL Server 2022（`compose.yaml`、`.env`）、EF Core 10.0.15 包、`dotnet-ef` 工具清单、`UserSecretsId`、实体和 enum 骨架、`LexFlowDbContext`、实体配置（只有列定义）、`DevelopmentDataSeeder`、`AddInfrastructure` + 连接字符串 fail-fast、`IMatterReportQueries` 契约、SQL Server 测试 fixture + 5 个待完成测试、`ch02-guide.md`、`ch02-sql-practice.sql`、`database-schema.md`、ADR-010–012。**Ex2 唯一索引 + Ex3 索引应开发者明确要求由 AI 编写（2026-11-20）**——开发者仍需能讲解。**Ex5 LINQ 查询：应开发者明确要求由 AI 给出完整答案（2026-11-23）**；`ch02-sql-practice.sql` 的 Part B 仍由开发者完成，并需能讲解该查询 | 待完成（0 / 7）：Setup（user secrets）、Ex1 关系/外键、Ex2 唯一 Reference、Ex3 索引、Ex4 migration、Ex5 LINQ 查询、Ex6 SQL 练习、Task 7 git | 待完成——6 passed、2 skipped（`SchemaConstraintTests`，Ex1/Ex2）；2026-11-23 已在 SQL Server 上验证 | — | — | — |
 | 3 | ASP.NET Core REST API 与 CRUD | 未开始 | — | — | — | — | — | — |
 | 4 | C# 与 JavaScript 异步编程 | 未开始 | — | — | — | — | — | — |
 | 5 | React、TypeScript 与 API 集成 | 未开始 | — | — | — | — | — | — |
