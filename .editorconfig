@@ -32,3 +32,8 @@ indent_size = 2
 [backend/LexFlow.Tests/**.cs]
 # Test names use Method_Scenario_ExpectedResult, which needs underscores.
 dotnet_diagnostic.CA1707.severity = none
+
+[backend/**/Migrations/*.cs]
+# EF Core generates these files (with a UTF-8 BOM and block namespaces). Do not format or analyse them.
+generated_code = true
+charset = unset

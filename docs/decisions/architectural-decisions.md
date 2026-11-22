@@ -174,3 +174,99 @@
   - (−) 没有可演示的 AI 功能。开发者能讲清设计和 trade-off，但无法现场运行。以后要实现需要重新决策。
   - 进度改为按 11 章计算，而不是 10 章。
 - **如果将来要实现的规则：** 只用虚构数据（文本会发送到外部 API）；回答必须引用来源；期限建议必须经人工确认。
+
+---
+
+## ADR-010 — Local SQL Server 2022 in Docker; connection string in user secrets / 本地 Docker 运行 SQL Server 2022；连接字符串放在 user secrets
+
+**English**
+
+- **Context:** Chapter 2 needs SQL Server locally. The machine is Apple Silicon (arm64); Microsoft only ships the SQL Server image for x64. Azure SQL Edge (the old arm64 option) is retired. Chapter 9 deploys to Amazon RDS for SQL Server.
+- **Decision:**
+  - `compose.yaml` runs `mcr.microsoft.com/mssql/server:2022-latest` (Developer edition) with `platform: linux/amd64`, emulated by Rosetta in Docker Desktop. Verified: healthy in ~25 s.
+  - The port is bound to `127.0.0.1` only. Data is kept in a named volume.
+  - The `sa` password lives in the git-ignored `.env` file (`.env.example` is committed).
+  - The API reads `ConnectionStrings:LexFlow` from **user secrets** locally and from the `ConnectionStrings__LexFlow` environment variable in AWS. `Program.cs` fails at startup when it is missing.
+  - `dotnet-ef` is pinned in a local tool manifest (`backend/dotnet-tools.json`) so CI uses the same version.
+- **Trade-offs:**
+  - (+) Same engine family as production (RDS); real constraints, real SQL, real execution plans.
+  - (−) Emulation is slower than native and uses more memory. The first start takes longer.
+  - (−) Locally the app connects as `sa` (full admin). Acceptable on a laptop only; Chapter 9 uses a least-privilege login.
+  - (−) Tests and the API now need the secret to start. CI (Chapter 9) must set the environment variable and run a SQL Server service container.
+  - Alternatives considered: SQLite (different SQL dialect and behaviour), PostgreSQL (not the target stack), SQL Server 2025 image (newer than what RDS commonly offers today).
+
+**中文**
+
+- **背景：** Chapter 2 需要本地 SQL Server。机器是 Apple Silicon（arm64），而微软只提供 x64 的 SQL Server 镜像；以前的 arm64 方案 Azure SQL Edge 已退役。Chapter 9 部署到 Amazon RDS for SQL Server。
+- **决策：**
+  - `compose.yaml` 运行 `mcr.microsoft.com/mssql/server:2022-latest`（Developer 版），设置 `platform: linux/amd64`，由 Docker Desktop 的 Rosetta 模拟运行。已验证：约 25 秒后 healthy。
+  - 端口只绑定 `127.0.0.1`；数据保存在命名 volume 中。
+  - `sa` 密码放在 git-ignored 的 `.env` 文件中（提交的是 `.env.example`）。
+  - API 在本地从 **user secrets** 读取 `ConnectionStrings:LexFlow`，在 AWS 中从环境变量 `ConnectionStrings__LexFlow` 读取。缺失时 `Program.cs` 在启动时直接失败。
+  - `dotnet-ef` 固定在本地工具清单（`backend/dotnet-tools.json`）中，CI 使用相同版本。
+- **权衡：**
+  - (+) 与生产环境（RDS）同一数据库引擎；真实的约束、SQL 和执行计划。
+  - (−) 模拟运行比原生慢、占用更多内存；首次启动更久。
+  - (−) 本地应用以 `sa`（完全管理员）连接。只在笔记本上可以接受；Chapter 9 使用最小权限的登录账号。
+  - (−) 测试和 API 现在需要这个机密才能启动。CI（Chapter 9）必须设置环境变量并运行 SQL Server service container。
+  - 考虑过的替代方案：SQLite（SQL 方言和行为不同）、PostgreSQL（不是目标技术栈）、SQL Server 2025 镜像（比 RDS 目前常见的版本新）。
+
+---
+
+## ADR-011 — Data type choices: `int` identity keys, `DateOnly` dates, `DateTimeOffset` timestamps / 数据类型选择
+
+**English**
+
+- **Context:** Every table needs a primary key, and the schema stores both calendar dates (deadlines) and points in time (audit events).
+- **Decision:**
+  - Primary keys are `int` with SQL Server `IDENTITY`. `Matter.Reference` is a separate unique business key.
+  - `Deadline.DueDate` and `MatterTask.DueDate` are `DateOnly` → SQL `date`. A legal deadline is a calendar day, not an instant.
+  - `CreatedAt`, `UpdatedAt`, `OccurredAt` are `DateTimeOffset` (UTC) → SQL `datetimeoffset`.
+- **Trade-offs:**
+  - (+) `int` keys are small, readable in SQL, and grow in order (good for the clustered index).
+  - (−) `int` ids are guessable in URLs (`/api/matters/5`). Authorization (optional enhancement) must not depend on ids being secret. `Guid` keys avoid this but are 16 bytes, and random GUIDs fragment the clustered index.
+  - (+) `DateOnly` avoids time-zone shifts turning "due 3 March" into "due 2 March".
+  - (−) "Overdue" still depends on *whose* today (firm time zone vs UTC). Chapter 6 decides this.
+
+**中文**
+
+- **背景：** 每张表都需要主键；表结构中既有日历日期（deadline），也有时间点（审计事件）。
+- **决策：**
+  - 主键使用 `int` + SQL Server `IDENTITY`；`Matter.Reference` 是单独的唯一业务键。
+  - `Deadline.DueDate`、`MatterTask.DueDate` 使用 `DateOnly` → SQL `date`。法律期限是某一天，而不是某个时间点。
+  - `CreatedAt`、`UpdatedAt`、`OccurredAt` 使用 `DateTimeOffset`（UTC）→ SQL `datetimeoffset`。
+- **权衡：**
+  - (+) `int` 键占用小、在 SQL 中易读、按顺序增长（对 clustered index 友好）。
+  - (−) `int` id 在 URL 中可以被猜到（`/api/matters/5`）。授权（可选增强）不能依赖 id 保密。`Guid` 可以避免这一点，但占 16 字节，而且随机 GUID 会让 clustered index 碎片化。
+  - (+) `DateOnly` 避免时区转换把"3 月 3 日到期"变成"3 月 2 日到期"。
+  - (−) "是否逾期"仍然取决于 *谁的* 今天（律所时区 vs UTC）。由 Chapter 6 决定。
+
+---
+
+## ADR-012 — Store enums as strings; seed development data with `UseSeeding` / enum 存为字符串；用 `UseSeeding` 填充开发数据
+
+**English**
+
+- **Context:** Status, priority and event-type enums must be stored, and developers need realistic sample data to query.
+- **Decision:**
+  - Enums are stored as `nvarchar` strings (`HasConversion<string>()`), e.g. `'Active'`.
+  - Development sample data is inserted by `DevelopmentDataSeeder`, registered with EF Core's `UseSeeding`/`UseAsyncSeeding` only when the environment is Development. It runs after `dotnet ef database update` / `Migrate()`, is idempotent, and is wrapped in a transaction. Dates are relative to "today".
+  - Not used: `HasData` (migration-managed seed data). It puts fixed rows into migrations, which suits lookup tables, not changing sample data.
+- **Trade-offs:**
+  - (+) Readable SQL (`WHERE Status = 'Active'`), safe if enum members are re-ordered.
+  - (−) Larger than an `int` column. Renaming an enum member needs a data migration. `ORDER BY Priority` sorts alphabetically (`High, Low, Medium, Urgent`), not by importance.
+  - (+) Seed data never reaches Production; test data stays separate (tests insert their own rows).
+  - (−) Seeding is coupled to the DbContext options, so it runs on every `database update` in Development (cheap: it exits when any matter exists).
+
+**中文**
+
+- **背景：** 状态、优先级、事件类型这些 enum 需要存储；开发者需要真实的示例数据来练习查询。
+- **决策：**
+  - enum 以 `nvarchar` 字符串存储（`HasConversion<string>()`），例如 `'Active'`。
+  - 开发示例数据由 `DevelopmentDataSeeder` 插入，只在 Development 环境下通过 EF Core 的 `UseSeeding`/`UseAsyncSeeding` 注册。它在 `dotnet ef database update` / `Migrate()` 之后运行，幂等，并包在一个事务中。日期相对于"今天"。
+  - 未使用：`HasData`（由 migration 管理的种子数据）。它把固定行写进 migration，适合查找表，不适合会变化的示例数据。
+- **权衡：**
+  - (+) SQL 可读（`WHERE Status = 'Active'`），调整 enum 成员顺序也安全。
+  - (−) 比 `int` 列占用大；重命名 enum 成员需要数据迁移；`ORDER BY Priority` 按字母排序（`High, Low, Medium, Urgent`），而不是按重要程度。
+  - (+) 种子数据永远不会进入 Production；测试数据独立（测试自己插入数据）。
+  - (−) 种子逻辑与 DbContext options 绑定，Development 下每次 `database update` 都会运行（成本很低：只要存在任意 matter 就直接返回）。

@@ -1,6 +1,7 @@
 using LexFlow.Application.Interfaces;
 using LexFlow.Application.Options;
 using LexFlow.Application.Services;
+using LexFlow.Infrastructure;
 using Scalar.AspNetCore;
 
 // =============================================================================
@@ -39,6 +40,17 @@ builder.Services
     .ValidateOnStart();
 
 builder.Services.AddSingleton<IAppInfoService, AppInfoService>();
+
+// Database (Chapter 2). The connection string is a secret: locally it comes from
+// user secrets, in AWS from an environment variable (ConnectionStrings__LexFlow).
+// Fail fast at startup instead of failing on the first database call.
+var connectionString = builder.Configuration.GetConnectionString("LexFlow")
+    ?? throw new InvalidOperationException(
+        "Connection string 'LexFlow' is missing. Locally, set it with " +
+        "`dotnet user-secrets set \"ConnectionStrings:LexFlow\" \"...\" --project LexFlow.Api` " +
+        "(see docs/learning/ch02-guide.md, Setup).");
+
+builder.Services.AddInfrastructure(connectionString, builder.Environment.IsDevelopment());
 
 var app = builder.Build();
 

@@ -1,0 +1,31 @@
+# Local development services. Start: `docker compose up -d`   Stop: `docker compose down`
+# Data lives in the named volume below, so it survives restarts.
+# Remove everything (including data): `docker compose down -v`
+name: lexflow
+
+services:
+  sqlserver:
+    # SQL Server 2022 (matches what Amazon RDS offers, Chapter 9). The image is x64-only;
+    # on Apple Silicon Docker Desktop runs it with Rosetta emulation (ADR-010).
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: lexflow-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      # Read from the git-ignored .env file next to this file (copy .env.example).
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Copy .env.example to .env and set MSSQL_SA_PASSWORD}
+    ports:
+      # Bind to localhost only: the database is never reachable from other machines.
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - lexflow-sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q \"SELECT 1\" > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  lexflow-sql-data:

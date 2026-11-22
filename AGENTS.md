@@ -122,6 +122,15 @@ Questions the developer asks during a chapter are added to `docs/learning/chXX-q
 ## Repository commands / 常用命令
 
 ```bash
+# Database (from repo root) — SQL Server 2022 on localhost:1433, password in .env
+docker compose up -d
+docker compose down              # add -v to delete the data volume
+
+# EF Core (from backend/) — dotnet-ef is pinned in dotnet-tools.json
+dotnet tool restore
+dotnet ef migrations add <Name> --project LexFlow.Infrastructure --startup-project LexFlow.Api --output-dir Persistence/Migrations
+dotnet ef database update --project LexFlow.Infrastructure --startup-project LexFlow.Api
+
 # Backend (from backend/)
 dotnet build
 dotnet test
