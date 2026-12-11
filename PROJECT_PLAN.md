@@ -353,9 +353,9 @@ Only mark a skill as understood when the developer demonstrates it.
 
 ## Step 8 — Chapter Summary
 
-Generate a Markdown file at:
+Maintain the chapter summary section in the single chapter Markdown file at:
 
-`docs/learning/chXX-summary.md`
+`docs/learning/chXX.md`
 
 Use the following template:
 
@@ -450,7 +450,7 @@ The developer can explain how a request travels through the application.
 
 ## Chapter Deliverables
 
-`docs/learning/ch01-summary.md`
+`docs/learning/ch01.md`
 
 `docs/architecture/system-overview.md`
 
@@ -557,7 +557,7 @@ The developer can query the data using both SQL and EF Core.
 
 ## Chapter Deliverables
 
-`docs/learning/ch02-summary.md`
+`docs/learning/ch02.md`
 
 `docs/architecture/database-schema.md`
 
@@ -644,7 +644,7 @@ The developer understands the difference between Controller responsibility and b
 
 ## Chapter Deliverables
 
-`docs/learning/ch03-summary.md`
+`docs/learning/ch03.md`
 
 `docs/architecture/api-contracts.md`
 
@@ -718,7 +718,7 @@ Cancellation and exception behaviour are demonstrated.
 
 ## Chapter Deliverables
 
-`docs/learning/ch04-summary.md`
+`docs/learning/ch04.md`
 
 `docs/learning/csharp-vs-javascript-async.md`
 
@@ -800,7 +800,7 @@ The layout works on desktop and mobile widths.
 
 ## Chapter Deliverables
 
-`docs/learning/ch05-summary.md`
+`docs/learning/ch05.md`
 
 ---
 
@@ -885,7 +885,7 @@ The developer can explain the rule, error response and transaction consideration
 
 ## Chapter Deliverables
 
-`docs/learning/ch06-summary.md`
+`docs/learning/ch06.md`
 
 `docs/architecture/business-rules.md`
 
@@ -956,7 +956,7 @@ The developer can explain the differences between unit tests, integration tests 
 
 ## Chapter Deliverables
 
-`docs/learning/ch07-summary.md`
+`docs/learning/ch07.md`
 
 `docs/testing/backend-test-strategy.md`
 
@@ -1010,7 +1010,7 @@ The developer understands what should be mocked and what requires real integrati
 
 ## Chapter Deliverables
 
-`docs/learning/ch08-summary.md`
+`docs/learning/ch08.md`
 
 ---
 
@@ -1083,7 +1083,7 @@ The developer can explain how to investigate a failed deployment.
 
 ## Chapter Deliverables
 
-`docs/learning/ch09-summary.md`
+`docs/learning/ch09.md`
 
 `docs/architecture/aws-deployment.md`
 
@@ -1134,7 +1134,7 @@ Consolidate the project's engineering knowledge and prepare a credible technical
 
 ## Final Deliverables
 
-`docs/learning/ch10-summary.md`
+`docs/learning/ch10.md`
 
 `docs/interview/project-walkthrough.md`
 
@@ -1227,16 +1227,16 @@ Maintain the following learning and engineering documents throughout development
 docs/
 ├── learning/
 │   ├── progress.md
-│   ├── ch01-summary.md
-│   ├── ch02-summary.md
-│   ├── ch03-summary.md
-│   ├── ch04-summary.md
-│   ├── ch05-summary.md
-│   ├── ch06-summary.md
-│   ├── ch07-summary.md
-│   ├── ch08-summary.md
-│   ├── ch09-summary.md
-│   ├── ch10-summary.md
+│   ├── ch01.md
+│   ├── ch02.md
+│   ├── ch03.md
+│   ├── ch04.md
+│   ├── ch05.md
+│   ├── ch06.md
+│   ├── ch07.md
+│   ├── ch08.md
+│   ├── ch09.md
+│   ├── ch10.md
 │   └── csharp-vs-javascript-async.md
 ├── architecture/
 │   ├── system-overview.md

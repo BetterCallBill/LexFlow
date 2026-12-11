@@ -5,8 +5,8 @@
 >
 > **Status labels / 状态标签:** **Implemented** (已实现) · **Tested** (已测试) · **Planned** (计划中) · **Not Implemented** (未实现)
 >
-> **Current status / 当前状态 (2026-11-18):** Entity classes, column shapes and seed data are **Implemented** (AI scaffold). Relationships, foreign keys, the unique constraint and indexes are **Planned** — Chapter 2 Exercises 1–3. No migration exists yet (Exercise 4). Sections marked _(Developer)_ are filled in after those exercises.
-> 实体类、列定义和种子数据 **已实现**（AI 脚手架）。关系、外键、唯一约束和索引 **计划中**——Chapter 2 Exercise 1–3。尚无 migration（Exercise 4）。标记 _(Developer)_ 的部分在练习完成后填写。
+> **Current status / 当前状态 (2026-12-03):** Model and migrations are **Implemented**. Relationships and unique Reference are **Tested** against SQL Server; all 9 backend tests pass. Exercise completion and understanding are tracked separately in `docs/learning/progress.md`.
+> 模型和 migrations **已实现**。关系和 Reference 唯一约束已在 SQL Server 上 **测试**；后端 9 个测试全部通过。练习验收和理解程度单独记录在 `docs/learning/progress.md`。
 
 ---
 
@@ -14,13 +14,13 @@
 
 ```mermaid
 erDiagram
-    Matters ||--o{ MatterTasks : "has (Planned — Ex1)"
-    Matters ||--o{ Deadlines : "has (Planned — Ex1)"
-    Matters ||--o{ ActivityEvents : "has (Planned — Ex1)"
+    Matters ||--o{ MatterTasks : "has"
+    Matters ||--o{ Deadlines : "has"
+    Matters |o--o{ ActivityEvents : "has"
 
     Matters {
         int Id PK
-        varchar32 Reference "unique (Planned — Ex2)"
+        varchar32 Reference "unique"
         nvarchar200 Title
         nvarchar200 ClientName
         nvarchar32 Status "Active | OnHold | Closed"
@@ -46,7 +46,7 @@ erDiagram
     }
     ActivityEvents {
         int Id PK
-        int MatterId FK
+        int MatterId FK "nullable"
         nvarchar64 EventType
         nvarchar500 Description
         datetimeoffset OccurredAt
@@ -63,9 +63,9 @@ erDiagram
 
 | Child / 子表 | FK | Required / 必需 | OnDelete | Why / 理由 | Status |
 |---|---|---|---|---|---|
-| MatterTasks | `MatterId → Matters.Id` | | | | Planned |
-| Deadlines | `MatterId → Matters.Id` | | | | Planned |
-| ActivityEvents | `MatterId → Matters.Id` | | | | Planned |
+| MatterTasks | `MatterId → Matters.Id` | Yes / 是 | Cascade | Remove tasks with their matter / 随 Matter 删除任务 | Tested |
+| Deadlines | `MatterId → Matters.Id` | Yes / 是 | Cascade | Remove deadlines with their matter / 随 Matter 删除期限 | Tested |
+| ActivityEvents | `MatterId → Matters.Id` | No / 否 | SetNull | Preserve events and clear the link / 保留记录并清空关联 | Tested |
 
 ---
 
@@ -74,10 +74,10 @@ erDiagram
 | Table / 表 | Index / 索引 | Columns / 列 | Unique | Query it supports / 支持的查询 | Status |
 |---|---|---|---|---|---|
 | Matters | PK (clustered) | `Id` | yes | Lookup by id | Implemented (scaffold) |
-| Matters | `IX_Matters_Reference` | `Reference` | yes | Duplicate check (stops concurrent duplicate inserts), lookup by reference | Implemented in model (AI, at developer's request) — migration pending (Ex4) |
-| Matters | `IX_Matters_Status_Reference` | `Status`, `Reference` | no | `WHERE Status = 'Active' ORDER BY Reference` — Ex5 report, Ch3 status filter | Implemented in model (AI, at developer's request) — migration pending (Ex4) |
-| MatterTasks | `IX_MatterTasks_MatterId_Status` | `MatterId`, `Status` | no | Incomplete tasks of a matter — Ex5 count, Ch6 close rule. Replaces the automatic `IX_MatterTasks_MatterId` | Implemented in model (AI, at developer's request) — migration pending (Ex4) |
-| Deadlines | `IX_Deadlines_DueDate` | `DueDate` | no | Dashboard overdue / upcoming deadlines across all matters | Implemented in model (AI, at developer's request) — migration pending (Ex4) |
+| Matters | `IX_Matters_Reference` | `Reference` | yes | Duplicate check (stops concurrent duplicate inserts), lookup by reference | Implemented in model and migration (AI, at developer's request) |
+| Matters | `IX_Matters_Status_Reference` | `Status`, `Reference` | no | `WHERE Status = 'Active' ORDER BY Reference` — Ex5 report, Ch3 status filter | Implemented in model and migration (AI, at developer's request) |
+| MatterTasks | `IX_MatterTasks_MatterId_Status` | `MatterId`, `Status` | no | Incomplete tasks of a matter — Ex5 count, Ch6 close rule. Replaces the automatic `IX_MatterTasks_MatterId` | Implemented in model and migration (AI, at developer's request) |
+| Deadlines | `IX_Deadlines_DueDate` | `DueDate` | no | Dashboard overdue / upcoming deadlines across all matters | Implemented in model and migration (AI, at developer's request) |
 
 ---
 
@@ -93,4 +93,9 @@ erDiagram
 
 | Migration | What it does / 内容 | Status |
 |---|---|---|
-| `InitialSchema` | | Planned |
+| `InitialSchema` | Creates tables, FKs and indexes / 创建表、FK 和索引 | Tested |
+| `PreserveActivityEventsOnMatterDeletion` | Nullable event FK with SET NULL / event FK 可为空，删除时 SET NULL | Tested |
+
+**Not Implemented:** A permanent matter identity snapshot for retained events. `SetNull` preserves rows but removes their FK link. Rolling back this migration requires resolving events with null `MatterId` first.
+
+**未实现：** 为保留的 events 保存永久 Matter 标识快照。`SetNull` 保留记录，但会清空 FK 关联。回滚此 migration 前，必须先处理 `MatterId` 为 null 的 events。

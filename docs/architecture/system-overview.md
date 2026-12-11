@@ -182,6 +182,6 @@ _由开发者编写，评审后修正并补全。_
 
 ### 5.2 Study notes / 学习笔记
 
-**English:** The easy-to-remember version (8 verbs), the one-sentence interview answer and the "LexFlow Diner" diagram are in [docs/learning/ch01-request-flow.md](../learning/ch01-request-flow.md).
+**English:** The easy-to-remember version (8 verbs), the one-sentence interview answer and the "LexFlow Diner" diagram are in [docs/learning/ch01.md#request-flow](../learning/ch01.md#request-flow).
 
-**中文：** 好记版（8 个动词）、面试一句话版本和"LexFlow 小餐馆"图在 [docs/learning/ch01-request-flow.md](../learning/ch01-request-flow.md)。
+**中文：** 好记版（8 个动词）、面试一句话版本和"LexFlow 小餐馆"图在 [docs/learning/ch01.md#request-flow](../learning/ch01.md#request-flow)。

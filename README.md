@@ -21,8 +21,8 @@
 
 ## Run locally / 本地运行
 
-**English:** First start SQL Server and give the API its connection string (one-time setup, details in [ch02-guide.md § F0](docs/learning/ch02-guide.md)). Then use two terminals — one for the API, one for the React app.
-**中文：** 先启动 SQL Server，并为 API 设置连接字符串（一次性设置，详见 [ch02-guide.md § F0](docs/learning/ch02-guide.md)）。然后打开两个终端——一个运行 API，一个运行 React 应用。
+**English:** First start SQL Server and give the API its connection string (one-time setup, details in [Chapter 2 § F0](docs/learning/ch02.md#guide-26)). Then use two terminals — one for the API, one for the React app.
+**中文：** 先启动 SQL Server，并为 API 设置连接字符串（一次性设置，详见 [Chapter 2 § F0](docs/learning/ch02.md#guide-26)）。然后打开两个终端——一个运行 API，一个运行 React 应用。
 
 ```bash
 # Repo root / 仓库根目录 — SQL Server on localhost:1433

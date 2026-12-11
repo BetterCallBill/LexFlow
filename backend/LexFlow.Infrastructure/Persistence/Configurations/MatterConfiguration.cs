@@ -26,20 +26,24 @@ internal sealed class MatterConfiguration : IEntityTypeConfiguration<Matter>
         builder.Property(m => m.Status).HasConversion<string>().HasMaxLength(32);
         builder.Property(m => m.Priority).HasConversion<string>().HasMaxLength(32);
 
+        // Tasks belong to the matter and are removed when their matter is deleted.
         builder.HasMany(a => a.MatterTasks)
-        .WithOne(b => b.Matter)
-        .HasForeignKey(a => a.MatterId)
-        .OnDelete(DeleteBehavior.Cascade);
+            .WithOne(b => b.Matter)
+            .HasForeignKey(a => a.MatterId)
+            .OnDelete(DeleteBehavior.Cascade);
 
+        // Preserve activity history when a matter is deleted, clearing its optional link.
         builder.HasMany(a => a.ActivityEvents)
-        .WithOne(b => b.Matter)
-        .HasForeignKey(a => a.MatterId)
-        .OnDelete(DeleteBehavior.Cascade);
+            .WithOne(b => b.Matter)
+            .HasForeignKey(a => a.MatterId)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.SetNull);
 
+        // Deadlines belong to the matter and are removed when their matter is deleted.
         builder.HasMany(a => a.Deadlines)
-        .WithOne(b => b.Matter)
-        .HasForeignKey(a => a.MatterId)
-        .OnDelete(DeleteBehavior.Cascade);
+            .WithOne(b => b.Matter)
+            .HasForeignKey(a => a.MatterId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         // Exercise 2 — Unique business key.
         // EN: Two requests can both pass a "does MAT-1001 exist?" check and both insert.

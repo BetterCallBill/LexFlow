@@ -40,7 +40,7 @@ namespace LexFlow.Infrastructure.Persistence.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
-                    b.Property<int>("MatterId")
+                    b.Property<int?>("MatterId")
                         .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("OccurredAt")
@@ -178,8 +178,7 @@ namespace LexFlow.Infrastructure.Persistence.Migrations
                     b.HasOne("LexFlow.Domain.Entities.Matter", "Matter")
                         .WithMany("ActivityEvents")
                         .HasForeignKey("MatterId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Matter");
                 });

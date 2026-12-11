@@ -14,17 +14,33 @@
 
 ---
 
+## Teaching feedback / 教学反馈
+
+**English:** Do not just repeat the developer's answer or say it is correct. Explain **why** it is correct or incorrect, describe the underlying mechanism, and deepen understanding with a concrete example or consequence when useful. Address missing reasoning before moving to the next question. Keep explanations within the agreed hint level and preserve developer-owned exercises.
+
+**中文：** 不要只重复开发者的答案或说“正确”。解释答案**为什么**正确或错误，讲清底层机制，并在有帮助时通过具体例子或影响加深理解。进入下一题之前，先讲解缺失的推理。讲解遵循约定的提示等级，保留开发者负责的练习。
+
+---
+
+## Interview-ready closing sentence / 面试回答结尾
+
+**English:** At the end of each teaching answer, give one simple, interview-friendly sentence that directly answers the concept being discussed, followed by its Chinese translation. Keep it accurate, concise and easy to say aloud. Put any follow-up exercise questions before this closing sentence.
+
+**中文：** 每次教学回答的结尾，提供一句简单、适合面试的英文回答，直接回答当前讨论的概念，并附中文翻译。保持准确、简洁、便于口头表达。后续练习问题放在这句结尾之前。
+
+---
+
 ## Language / 语言
 
 **English**
 
-- Explanations in chat: Chinese, keeping technical terms in English.
+- Answers and explanations in chat: simple English first, then Chinese. Keep technical terms in English in the Chinese version. Show code and commands only once.
 - **Docs (`docs/`, `README.md`, `AGENTS.md`): bilingual — simple, easy English first, then Chinese.** Code and diagrams appear once. (See ADR-008.)
 - Code, identifiers, code comments and commit messages: English.
 
 **中文**
 
-- 对话中的讲解：中文，技术术语保留英文。
+- 对话中的回答和讲解：先用简单英文，再用中文。中文版本保留英文技术术语。代码和命令只展示一次。
 - **文档（`docs/`、`README.md`、`AGENTS.md`）：双语——先简单易懂的英文，后中文。** 代码和图只出现一次（见 ADR-008）。
 - 代码、标识符、代码注释、commit message：英文。
 
@@ -60,7 +76,7 @@
 
 **English:** One chapter at a time. Do not start the next chapter until the developer explicitly asks.
 
-1. Learning objectives → 2. Theory → 3. Code walkthrough (unrelated example) → 4. AI scaffolding → 5. Developer exercise spec → 6. Review (Correctness / Maintainability / Performance / Security / Best Practice) → 7. Knowledge check (3–5 questions, at least one scenario) → 8. Summary at `docs/learning/chXX-summary.md` + update `docs/learning/progress.md`.
+1. Learning objectives → 2. Theory → 3. Code walkthrough (unrelated example) → 4. AI scaffolding → 5. Developer exercise spec → 6. Review (Correctness / Maintainability / Performance / Security / Best Practice) → 7. Knowledge check (3–5 questions, at least one scenario) → 8. Summary section in `docs/learning/chXX.md` + update `docs/learning/progress.md`.
 
 ## Progress tracking
 
@@ -79,13 +95,13 @@ update `docs/learning/progress.md` in the same turn, without being asked:
 
 Tell the developer the new numbers in one or two lines.
 
-Questions the developer asks during a chapter are added to `docs/learning/chXX-qa.md`.
+Questions the developer asks during a chapter are added to the Q&A section of `docs/learning/chXX.md`. Keep one Markdown file per chapter, including its guide, notes, interview material and summary; executable practice files may stay separate.
 
 **中文：** 一次只做一章。开发者明确要求之前，不开始下一章。
 
-1. 学习目标 → 2. 理论 → 3. 代码讲解（无关示例）→ 4. AI 脚手架 → 5. 开发者练习规格 → 6. 评审（Correctness / Maintainability / Performance / Security / Best Practice）→ 7. 知识检查（3–5 题，至少一个场景题）→ 8. 生成 `docs/learning/chXX-summary.md` 并更新 `docs/learning/progress.md`。
+1. 学习目标 → 2. 理论 → 3. 代码讲解（无关示例）→ 4. AI 脚手架 → 5. 开发者练习规格 → 6. 评审（Correctness / Maintainability / Performance / Security / Best Practice）→ 7. 知识检查（3–5 题，至少一个场景题）→ 8. 在 `docs/learning/chXX.md` 中编写总结并更新 `docs/learning/progress.md`。
 
-开发者在章节中提出的问题记录到 `docs/learning/chXX-qa.md`。
+开发者在章节中提出的问题记录到 `docs/learning/chXX.md` 的 Q&A 部分。每章只保留一个 Markdown 文件，包含指南、笔记、面试内容和总结；可执行练习文件可单独保留。
 
 ---
 

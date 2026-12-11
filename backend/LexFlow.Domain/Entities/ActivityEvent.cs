@@ -7,8 +7,8 @@ public class ActivityEvent
 {
     public int Id { get; set; }
 
-    /// <summary>Foreign key value pointing at <see cref="Matter.Id"/>.</summary>
-    public int MatterId { get; set; }
+    /// <summary>Foreign key to the matter; null after the matter is deleted.</summary>
+    public int? MatterId { get; set; }
 
     public ActivityEventType EventType { get; set; }
 
@@ -16,5 +16,5 @@ public class ActivityEvent
 
     public DateTimeOffset OccurredAt { get; set; }
 
-    public Matter Matter { get; set; } = null!;
+    public Matter? Matter { get; set; }
 }

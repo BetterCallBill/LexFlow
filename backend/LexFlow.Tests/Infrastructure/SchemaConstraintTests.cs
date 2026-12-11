@@ -15,7 +15,7 @@ public sealed class SchemaConstraintTests(SqlServerTestDatabase database)
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    [Fact(Skip = "Pending: Chapter 2 Exercise 1 (relationships) + Exercise 4 (migration)")]
+    [Fact]
     public async Task SaveChanges_TaskWithUnknownMatterId_IsRejectedByForeignKey()
     {
         await using var db = database.CreateContext();
@@ -24,7 +24,7 @@ public sealed class SchemaConstraintTests(SqlServerTestDatabase database)
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
     }
 
-    [Fact(Skip = "Pending: Chapter 2 Exercise 2 (unique Reference) + Exercise 4 (migration)")]
+    [Fact]
     public async Task SaveChanges_DuplicateMatterReference_IsRejectedByUniqueIndex()
     {
         await using (var arrange = database.CreateContext())
@@ -37,6 +37,46 @@ public sealed class SchemaConstraintTests(SqlServerTestDatabase database)
         db.Matters.Add(NewMatter("MAT-2001"));
 
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task SaveChanges_DeleteMatter_PreservesEventsAndDeletesTasksAndDeadlines()
+    {
+        int matterId;
+        await using (var arrange = database.CreateContext())
+        {
+            var matter = NewMatter("MAT-DELETE");
+            matter.MatterTasks.Add(new MatterTask { Title = "Dependent task" });
+            matter.Deadlines.Add(new Deadline
+            {
+                Title = "Dependent deadline",
+                DueDate = new DateOnly(2026, 12, 3),
+            });
+            matter.ActivityEvents.Add(new ActivityEvent
+            {
+                Description = "Matter created",
+                OccurredAt = matter.CreatedAt,
+            });
+            arrange.Matters.Add(matter);
+            await arrange.SaveChangesAsync();
+            matterId = matter.Id;
+        }
+
+        // Leave children unloaded to verify the database's delete actions.
+        await using (var act = database.CreateContext())
+        {
+            var matter = await act.Matters.SingleAsync(m => m.Id == matterId);
+            act.Matters.Remove(matter);
+            await act.SaveChangesAsync();
+        }
+
+        await using var verify = database.CreateContext();
+        Assert.False(await verify.Matters.AnyAsync());
+        Assert.False(await verify.MatterTasks.AnyAsync());
+        Assert.False(await verify.Deadlines.AnyAsync());
+        var retainedEvent = await verify.ActivityEvents.SingleAsync();
+        Assert.Null(retainedEvent.MatterId);
+        Assert.Equal("Matter created", retainedEvent.Description);
     }
 
     private static Matter NewMatter(string reference) => new()
